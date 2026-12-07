@@ -25,6 +25,7 @@ It is a static site (`index.html` + `data.json`, `kw.json`, `previews.json`), no
 ## Sources
 
 Patch note text: [poe2db.tw](https://poe2db.tw/us/Version_1.0.0), translated by poe2db from the Tencent
-(China) notes, under CC BY-NC-SA 3.0. Item, gem, passive cards and game-term descriptions: poe2db pages
+(China) notes, under CC BY-NC-SA 3.0. Names follow the official English names on poe2db
+(e.g. Infiltrator, Master-at-Arms, The Leviathan, Engage), not the early translations from Chinese. Item, gem, passive cards and game-term descriptions: poe2db pages
 (English and Russian) from before 1.0. The Russian translation and the buff/nerf verdicts are unofficial.
 Fan project, not affiliated with Grinding Gear Games.
