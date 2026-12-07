@@ -132,6 +132,38 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 #tip .ru{margin-top:3px}
 #tip .ru em{font-style:normal;color:var(--mute)}
 #tip a{display:inline-block;margin-top:6px;color:var(--gold2)}
+#card{position:fixed;z-index:60;width:min(380px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;display:none;background:#070605f2;border:1px solid #5a4630;box-shadow:0 10px 30px #000c;font-size:14.5px;line-height:1.4;text-align:center;scrollbar-width:thin}
+.ih{padding:8px 12px 7px;border-bottom:1px solid #5a4630;background:linear-gradient(#2c2014,#140f0a)}
+.ih .in{font-family:Cinzel,Forum,serif;font-size:19px;font-weight:700;line-height:1.15}
+.ih .ib{font-family:Cinzel,Forum,serif;font-size:15px;line-height:1.2;margin-top:2px}
+.ic-u .ih{background:linear-gradient(#3b2410,#1a1009)}.ic-u .in,.ic-u .ib{color:#d0782f}
+.ic-g .ih{background:linear-gradient(#123331,#0a1817);border-color:#1f5a55}.ic-g .in{color:#4fd1c4}.ic-g .ib{color:#9fb7b4}
+.ic-p .ih{background:linear-gradient(#2e2a1d,#14120c);border-color:#6b6040}.ic-p .in{color:#e6d6a8}.ic-p .ib{color:#a89f86}
+.ic-k .ih{background:linear-gradient(#272019,#120e0a)}.ic-k .in{color:var(--gold2)}.ic-k .ib{color:var(--mute);font-family:"Source Sans 3",sans-serif;font-size:13.5px}
+.kd{padding:10px 14px 8px;text-align:left;color:#d8d0c0;font-size:14.5px}
+.kd .ln{display:inline}
+.tx .t.k{color:inherit;text-decoration-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.ibody{padding:8px 14px 6px}
+.ibody .st{margin:8px -14px 6px;padding:2px 0;background:linear-gradient(90deg,transparent,#2a3a39,transparent);color:#b8c9c6;font-family:Cinzel,Forum,serif;font-size:13px}
+.ibody div.ln{margin:1px 0}
+.ln.p,.ln.r{color:#8a8a8a}.ln.p b,.ln.r b{color:#e8e8e8;font-weight:400}
+.ln.d{color:#c9c2b4;font-size:14px}
+.ln.m,.ln.i,.ln.q,.ln.g{color:#8f8fff}
+.ln.qh{color:#e8e8e8;margin-top:6px}
+.ln.f{color:#b0662c;font-style:italic;font-size:14px}
+.ln s{color:var(--was);text-decoration-color:color-mix(in srgb,var(--was) 70%,transparent)}
+.ln em{font-style:normal;color:#fff;background:#6b5bff33;border-radius:2px;padding:0 2px}
+.ln.chg{background:#ffffff0a}
+.isep{height:1px;margin:7px 10%;background:linear-gradient(90deg,transparent,#7a6448,transparent)}
+.inone{color:var(--mute);padding:10px 14px;font-style:italic}
+.ich{border-top:1px solid #5a4630;background:#120e0a;text-align:left;padding:9px 14px 10px}
+.ich h4{margin:0 0 6px;font-family:Cinzel,Forum,serif;font-size:14px;color:var(--gold2);font-weight:700}
+.ich .cx{margin:0 0 8px}
+.ich .cx:last-child{margin-bottom:0}
+.ich .bd{margin-right:6px;vertical-align:1px}
+.ich .ba{margin-top:4px;font-size:13.5px}
+.ifoot{border-top:1px solid #2c241b;padding:6px 14px 8px;font-size:12.5px;color:var(--mute);text-align:left}
+.ifoot a{color:var(--gold2)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:30px}
 footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
@@ -194,6 +226,7 @@ footer a{color:var(--ink)}
  </div>
 </footer>
 <div id="tip" role="tooltip"></div>
+<div id="card" role="tooltip"></div>
 
 <script>
 {
@@ -205,23 +238,28 @@ const L = {
  en: {h1:'Path of Exile 2 1.0.0 patch notes', lead:'Every change of the full release, sorted by what it touches: gems, uniques, ascendancies and mechanics, with old and new values side by side.',
   src:'Text from <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db</a>, translated from the Tencent (China) notes (<a href="https://poe2db.tw/cn/Version_1.0.0" target="_blank" rel="noopener">original</a>). Names new in 1.0 have no official English yet and may differ from GGG\'s wording. Verdicts (buff, nerf…) are our reading of each change.',
   q:'Search every section: Spark, Headhunter, Oracle, Armour Break…', was:'Old values in text', all:'All', changes:'changes', of:'of', found:'found in all sections', none:'Nothing matches', reset:'Clear search',
-  figs:['changes','buffs','nerfs','reworks','removed'], tip:{skill:'Skill gem', support:'Support gem', unique:'Unique item'}, name:'In-game name', open:'Open on poe2db ↗', ru:'RU',
+  figs:['changes','buffs','nerfs','reworks','removed'], tip:{skill:'Skill gem', support:'Support gem', unique:'Unique item', passive:'Passive skill'}, name:'In-game name', open:'Open on poe2db ↗', ru:'RU',
   tallyH:'Where the patch hits', tallyP:'Changes per area, coloured by verdict. Click a row to open it.', ba:'Before → after',
   foot:'Patch note text: <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db.tw</a>, CC BY-NC-SA 3.0. Russian translation and verdicts are unofficial. Fan page, not affiliated with Grinding Gear Games.',
-  newU:'New uniques', newS:'New skill gems', newP:'New support gems', gem:'Gemling quality', results:'Search results'},
+  newU:'New uniques', newS:'New skill gems', newP:'New support gems', gem:'Gemling quality', results:'Search results',
+  cch:'Changes in 1.0.0', cnone:'New in 1.0: no English data on poe2db yet.', cfoot:'Card: poe2db data from before 1.0. Values changed by the patch are shown as old → new.', cfoot2:'No poe2db card for this name.', qh:'Additional Effects From Quality:',
+  inPatch:'in the patch notes:', kwt:'Game term', kfoot:'In-game description (poe2db, before 1.0).', pdb:'us'},
  ru: {h1:'Path of Exile 2 1.0.0: список изменений', lead:'Все изменения полного релиза по разделам: камни умений, уникальные предметы, Восхождения и механики — со старыми и новыми значениями рядом.',
   src:'Текст с <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db</a>, переведённый с китайских (Tencent) патчноутов (<a href="https://poe2db.tw/cn/Version_1.0.0" target="_blank" rel="noopener">оригинал</a>). У новых названий 1.0 ещё нет официального английского варианта. Игровые термины оставлены на английском: наведите на них, чтобы увидеть русский вариант. Оценки (бафф, нерф…) — наше прочтение изменений.',
   q:'Поиск по всем разделам: Spark, Headhunter, Oracle, Armour Break, отравление…', was:'Старые значения в тексте', all:'Все', changes:'изменений', of:'из', found:'найдено во всех разделах', none:'Ничего не найдено', reset:'Очистить поиск',
-  figs:['изменений','баффов','нерфов','переработок','удалено'], tip:{skill:'Камень умения', support:'Камень поддержки', unique:'Уникальный предмет'}, name:'Игровое название', open:'Открыть на poe2db ↗', ru:'RU',
+  figs:['изменений','баффов','нерфов','переработок','удалено'], tip:{skill:'Камень умения', support:'Камень поддержки', unique:'Уникальный предмет', passive:'Пассивное умение'}, name:'Игровое название', open:'Открыть на poe2db ↗', ru:'RU',
   tallyH:'Что затронуто сильнее всего', tallyP:'Число изменений по разделам, цветом — оценка. Нажмите на строку, чтобы открыть раздел.', ba:'Было → стало',
   foot:'Текст патчноутов: <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db.tw</a>, CC BY-NC-SA 3.0. Русский перевод и оценки неофициальные. Фанатская страница, не связана с Grinding Gear Games.',
-  newU:'Новые уникальные предметы', newS:'Новые камни умений', newP:'Новые камни поддержки', gem:'Качество Gemling', results:'Результаты поиска'}
+  newU:'Новые уникальные предметы', newS:'Новые камни умений', newP:'Новые камни поддержки', gem:'Качество Gemling', results:'Результаты поиска',
+  cch:'Изменения в 1.0.0', cnone:'Новинка 1.0: на poe2db данных пока нет.', cfoot:'Карточка: данные poe2db до 1.0, официальный русский текст игры. Значения, изменённые патчем, показаны как было → стало.', cfoot2:'Для этого названия на poe2db нет карточки.', qh:'Дополнительные эффекты от качества:',
+  inPatch:'в патчноутах:', kwt:'Игровой термин', kfoot:'Описание из игры (poe2db, до 1.0).', pdb:'ru'}
 };
 const KINDS = [['B','Buff','Бафф'],['N','Nerf','Нерф'],['M','Mixed','Смешанно'],['W','Rework','Переработка'],['A','New','Новое'],['R','Removed','Удалено'],['C','Changed','Изменено'],['F','Fix','Исправление'],['T','QoL / text','QoL / текст']];
 const SEC_RU = ['Обновление 1.0.0 — полный релиз Path of Exile 2','Новый контент и функции','Лига Conquerors of Wraeclast','Эндгейм','Лиговые механики','Общие изменения и улучшения','Изменения персонажа','Восхождения','Дерево пассивных умений','Камни умений','Камни поддержки','Уникальные предметы','Предметы','Монстры','Квесты','Интерфейс','Микротранзакции','Исправления ошибок'];
 const num = r => parseInt(r.id.slice(1));
 const inR = (r, a, b) => { const n = num(r); return n >= a && n <= b; };
 const TPL = r => r.s === 1 && inR(r, 13, 210);
+const NODE = r => r.s === 8 && (inR(r, 303, 306) || num(r) === 319 || inR(r, 330, 353));
 const alpha = (a, b) => a.subj.replace(/^The /, '').localeCompare(b.subj.replace(/^The /, ''));
 const bySec = r => ['s' + r.s, D.sections[r.s], SEC_RU[r.s]];
 const TABS = [
@@ -260,11 +298,13 @@ function parseRu(s) {
 }
 const plain = ns => ns.map(n => typeof n === 'string' ? n : plain(n.c)).join('');
 const slugOf = t => D.slugs[t] || (D.types[t] ? t.replace(/ /g, '_') : '');
-const term = (t, slug, inner) => slug
-  ? '<a class="t" href="https://poe2db.tw/us/' + encodeURIComponent(slug) + '" target="_blank" rel="noopener" data-t="' + esc(t) + '" data-s="' + esc(slug) + '">' + inner + '</a>'
+const pdbUrl = slug => 'https://poe2db.tw/' + T().pdb + '/' + encodeURIComponent(slug);
+const term = (t, slug, inner, k) => slug
+  ? '<a class="t' + (k ? ' k' : '') + '" href="' + pdbUrl(slug) + '" target="_blank" rel="noopener" data-t="' + esc(t) + '" data-s="' + esc(slug) + '"' + (k ? ' data-k="' + esc(k) + '"' : '') + '>' + inner + '</a>'
   : '<span class="t" tabindex="0" data-t="' + esc(t) + '">' + inner + '</span>';
 const R = ns => ns.map(n => {
   if (typeof n === 'string') return hl(n);
+  if ('k' in n) return term(plain(n.c), n.k, R(n.c), n.k);
   if ('a' in n) return term(plain(n.c), n.a, R(n.c));
   if ('t' in n) return term(n.t, slugOf(n.t), R(n.c));
   if (n.n) return '<span class="nv">' + R(n.c) + '</span>';
@@ -273,9 +313,16 @@ const R = ns => ns.map(n => {
 }).join('');
 const body = r => lang === 'ru' ? r.ruN : r.c;
 const subName = r => r.subj.split(/ → | — |, | \/ /)[0];
+const subjNames = r => {
+  if (!r.subj) return [];
+  if (r.s === 7 && r.subj.includes(' — ')) { const p = r.subj.split(' — ')[1]; return p.split(/, | \/ /); }
+  const ns = [subName(r)], m = r.subj.match(/→ ([^,]+)$/); if (m) ns.push(m[1].trim());
+  return ns;
+};
 
 function nameCell(r) {
   if (!r.subj) return '';
+  if (r.s === 8 && !NODE(r)) return hl(r.subj);
   if (r.s === 7 && r.subj.includes(' — ')) { const p = r.subj.split(' — ')[1], n = p.split(/, | \/ /)[0]; return term(n, slugOf(n), hl(n)) + (p.length > n.length ? '<small>' + hl(p.slice(n.length).replace(/^, /, '')) + '</small>' : ''); }
   const nm = subName(r), rest = r.subj.slice(nm.length);
   return term(nm, slugOf(nm), hl(nm)) + (rest ? '<small>' + hl(rest.replace(/^ — /, '').replace(/^, /, '')) + '</small>' : '');
@@ -378,7 +425,7 @@ function applyLang() {
 }
 let prevTab = 'overview';
 function setQuery() {
-  const q = $('#q').value.trim().toLowerCase();
+  const q = fold($('#q').value.trim());
   const had = tokens.length;
   tokens = q ? q.split(/\s+/).filter(Boolean) : [];
   re = tokens.length ? new RegExp('(' + tokens.map(escRe).join('|') + ')', 'ig') : null;
@@ -389,8 +436,87 @@ function setQuery() {
   render();
 }
 
+
+/* item / gem / passive preview card and game-term tooltip */
+let PV = null, KW = {k: {}, m: []}, KWN = {}, CH = {}, CHK = {}, kwRe = null, kwMap = {}, protRe = null;
+const card = $('#card'), tip = $('#tip');
+let tipFor = null, hideT = 0, lastPT = 'mouse';
+const CORE = /\d+(?:[.,]\d+)?(?:–\d+(?:[.,]\d+)?)?/;
+const pureVal = v => { const m = v.match(CORE); return m && /^[\s+\-−]*$/.test(v.slice(0, m.index)) && /^\s*(%|s|m|sec|seconds?|metres?|x)?\s*$/i.test(v.slice(m.index + m[0].length)) ? m[0] : null; };
+const normLine = t => t.replace(/([+\-]?)\((\d+(?:\.\d+)?–\d+(?:\.\d+)?)\)/g, '$1$2');
+function cardSubs(lines, list, useLabel) {
+  const subs = {};
+  list.forEach(r => r.p.forEach(([l, b, a]) => {
+    const cb = pureVal(b), ca = pureVal(a);
+    if (!cb || !ca || cb === ca) return;
+    const rx = new RegExp('(^|[^\\d.–])(' + escRe(cb) + ')(?![\\d.–])');
+    let hit = lines.filter(x => 'mpiqgd'.includes(x.c) && rx.test(x.n));
+    if (hit.length > 1 && l && useLabel) { const w = l.split(/\s+/).pop().toLowerCase(); hit = hit.filter(x => x.n.toLowerCase().includes(w)); }
+    if (hit.length === 1 && !subs[hit[0].k]) subs[hit[0].k] = {rx, ca};
+  }));
+  return subs;
+}
+const flatLines = p => { const a = []; p.s.forEach((s, si) => s.l.forEach(([c, t], li) => a.push({c, t, n: normLine(t), k: si + '-' + li}))); return a; };
+const subLine = (t, sb) => esc(normLine(t)).replace(sb.rx, (m0, pre, v) => pre + '<s>' + v + '</s> <em>' + esc(sb.ca) + '</em>');
+const changesHtml = list => list.length ? '<div class="ich"><h4>' + T().cch + '</h4>' + list.map(r => '<div class="cx k-' + r.k + '"><span class="bd">' + kindName(r.k) + '</span>' + R(body(r)) + (r.p.length ? '<div class="ba">' + pairsHtml(r) + '</div>' : '') + '</div>').join('') + '</div>' : '';
+function cardHtmlFor(name) {
+  const pv0 = PV && PV[name], list = CH[name] || [];
+  const ru = lang === 'ru' && pv0 && pv0.ru ? pv0.ru : null, pv = ru || pv0;
+  const ty = (pv0 && pv0.ty) || D.types[name] || (list[0] && list[0].ty) || 'skill';
+  const cls = ty === 'unique' ? 'ic-u' : ty === 'passive' ? 'ic-p' : 'ic-g';
+  let h = '<div class="ic ' + cls + '"><div class="ih"><div class="in">' + esc(pv && pv.n || name) + '</div><div class="ib">' + esc(pv && pv.b || T().tip[ty] || '') + (ru && pv0.n && pv0.n !== ru.n ? ' · ' + esc(pv0.n) : '') + (pv0 && pv0.n && pv0.n.toLowerCase() !== name.toLowerCase() && !(ru && pv0.n !== ru.n) ? ' · ' + T().inPatch + ' ' + esc(name) : '') + '</div></div>';
+  if (pv) {
+    let subs = cardSubs(flatLines(pv0), list, true);
+    if (ru) {
+      const same = pv0.s.length === ru.s.length && pv0.s.every((x, i) => x.l.length === ru.s[i].l.length);
+      if (same) { const rl = {}; flatLines(ru).forEach(x => rl[x.k] = x); for (const k in subs) if (!rl[k] || !subs[k].rx.test(rl[k].n)) delete subs[k]; }
+      else subs = cardSubs(flatLines(ru), list, false);
+    }
+    h += '<div class="ibody">';
+    let qShown = false;
+    pv.s.forEach((s, si) => {
+      if (s.t) h += '<div class="st">' + esc(s.t) + '</div>';
+      s.l.forEach(([c, t], li) => {
+        if (c === 'sep') { h += '<div class="isep"></div>'; return; }
+        if ((c === 'q' || c === 'g') && !qShown) { qShown = true; h += '<div class="ln qh">' + T().qh + '</div>'; }
+        const sb = subs[si + '-' + li];
+        let x;
+        if (sb) x = subLine(t, sb);
+        else if (c === 'p' || c === 'r') { const i = t.indexOf(': '); x = i > 0 ? esc(t.slice(0, i + 2)) + '<b>' + esc(t.slice(i + 2)) + '</b>' : esc(t); }
+        else x = esc(t);
+        h += '<div class="ln ' + c + (sb ? ' chg' : '') + '">' + x + '</div>';
+      });
+    });
+    h += '</div>';
+  } else h += '<div class="inone">' + (list.some(r => r.k === 'A') ? T().cnone : T().cfoot2) + '</div>';
+  h += changesHtml(list);
+  const slug = (pv0 && pv0.u) || slugOf(name);
+  h += '<div class="ifoot">' + (pv ? T().cfoot + ' ' : '') + (slug ? '<a href="' + pdbUrl(slug) + '" target="_blank" rel="noopener">' + T().open + '</a>' : '') + '</div></div>';
+  return h;
+}
+function kwHtmlFor(slug) {
+  const k = KW.k[slug], ru = lang === 'ru' && k[2], list = CHK[slug] || [];
+  const nm = ru ? k[2] : k[0], d = (ru ? k[3] : k[1]) || '';
+  const sb = cardSubs([{c: 'd', n: normLine(d), k: '0'}], list, false)['0'];
+  return '<div class="ic ic-k"><div class="ih"><div class="in">' + esc(nm) + '</div><div class="ib">' + (ru && k[0] !== nm ? esc(k[0]) + ' · ' : '') + T().kwt + '</div></div>' +
+    '<div class="kd">' + (sb ? subLine(d, sb) : esc(d)) + '</div>' + changesHtml(list) +
+    '<div class="ifoot">' + T().kfoot + ' <a href="' + pdbUrl(slug) + '" target="_blank" rel="noopener">' + T().open + '</a></div></div>';
+}
+const hasCard = t => !!(PV && PV[t]) || !!CH[t];
+const kwOf = el => el.dataset.k || (el.dataset.s && KW.k[el.dataset.s] ? el.dataset.s : '') || KWN[el.dataset.t] || '';
+function showCard(el, html) {
+  clearTimeout(hideT); tip.style.display = 'none';
+  card.innerHTML = html; card.style.display = 'block'; card.scrollTop = 0;
+  const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+  const below = Math.min(Math.max(8, r.left), innerWidth - w - 8);
+  let x = r.right + 12; if (x + w > innerWidth - 8) x = r.left - w - 12;
+  let y = Math.min(Math.max(8, r.top - 20), innerHeight - h - 8);
+  if (x < 8) { x = below; y = r.bottom + 6 + h < innerHeight ? r.bottom + 6 : Math.max(8, r.top - h - 6); }
+  card.style.left = x + 'px'; card.style.top = Math.max(8, y) + 'px';
+  tipFor = el;
+}
+
 /* tooltip */
-const tip = $('#tip'); let tipFor = null, hideT = 0, lastPT = 'mouse';
 function glossOf(t) {
   const g = D.gloss; if (g[t]) return g[t];
   const lo = t.toLowerCase(); for (const k in g) if (k.toLowerCase() === lo) return g[k];
@@ -398,10 +524,17 @@ function glossOf(t) {
 }
 function showTip(el) {
   clearTimeout(hideT);
-  const t = el.dataset.t, ty = D.types[t], gl = glossOf(t), slug = el.dataset.s || '';
+  const t = el.dataset.t;
+  if (el.dataset.k && KW.k[el.dataset.k]) return showCard(el, kwHtmlFor(el.dataset.k));
+  if (PV && PV[t]) return showCard(el, cardHtmlFor(t));
+  const k = kwOf(el);
+  if (k && !CH[t]) return showCard(el, kwHtmlFor(k));
+  if (hasCard(t)) return showCard(el, cardHtmlFor(t));
+  card.style.display = 'none';
+  const ty = D.types[t], gl = glossOf(t), slug = el.dataset.s || '', rn = D.ruNames && D.ruNames[t];
   tip.innerHTML = '<b>' + esc(t) + '</b>' + (ty ? '<div class="ty">' + T().tip[ty] + '</div>' : '') +
-    (gl ? '<div class="ru"><em>' + T().ru + ':</em> ' + esc(gl) + '</div>' : (!ty ? '<div class="ru"><em>' + T().name + '</em></div>' : '')) +
-    (slug ? '<a href="https://poe2db.tw/us/' + encodeURIComponent(slug) + '" target="_blank" rel="noopener">' + T().open + '</a>' : '');
+    (rn || gl ? '<div class="ru"><em>' + T().ru + ':</em> ' + esc(rn || gl) + '</div>' : (!ty ? '<div class="ru"><em>' + T().name + '</em></div>' : '')) +
+    (slug ? '<a href="' + pdbUrl(slug) + '" target="_blank" rel="noopener">' + T().open + '</a>' : '');
   tip.style.display = 'block';
   const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
   let x = Math.min(Math.max(8, r.left), innerWidth - w - 8), y = r.bottom + 6;
@@ -409,13 +542,41 @@ function showTip(el) {
   tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
   tipFor = el;
 }
-const hideTip = () => { hideT = setTimeout(() => { tip.style.display = 'none'; tipFor = null; }, 160); };
-document.addEventListener('pointerdown', e => { lastPT = e.pointerType; if (!e.target.closest('#tip') && !e.target.closest('.t')) { tip.style.display = 'none'; tipFor = null; } });
-document.addEventListener('pointerover', e => { const el = e.target.closest('.t'); if (el && e.pointerType === 'mouse') showTip(el); else if (e.target.closest('#tip')) clearTimeout(hideT); });
-document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && (e.target.closest('.t') || e.target.closest('#tip'))) hideTip(); });
-document.addEventListener('focusin', e => { const el = e.target.closest('.t'); if (el) showTip(el); });
+
+/* game terms in plain text -> tooltips (first mention per row) */
+function kwify(ns, seen) {
+  const out = [];
+  ns.forEach(n => {
+    if (typeof n !== 'string') {
+      if (n.n || n.w) { out.push(Object.assign({}, n, {c: kwify(n.c, seen)})); return; }
+      const k = n.a && KW.k[n.a] ? n.a : n.t ? KWN[n.t] : ''; if (k) seen.add(k);
+      out.push(n); return;
+    }
+    const prot = protRe ? [...n.matchAll(protRe)].map(x => [x.index, x.index + x[0].length]) : [];
+    let last = 0, m; kwRe.lastIndex = 0;
+    while ((m = kwRe.exec(n))) {
+      const slug = kwMap[m[0]], a = m.index, b = a + m[0].length;
+      if (seen.has(slug) || prot.some(([x, y]) => a < y && b > x)) continue;
+      seen.add(slug);
+      if (m.index > last) out.push(n.slice(last, m.index));
+      out.push({k: slug, c: [m[0]]}); last = m.index + m[0].length;
+    }
+    if (last < n.length) out.push(n.slice(last));
+  });
+  return out;
+}
+function kwSlugs(ns, out) {
+  ns.forEach(n => { if (typeof n === 'string') return; const k = n.k || (n.a && KW.k[n.a] ? n.a : '') || (n.t ? KWN[n.t] : ''); if (k) out.add(k); kwSlugs(n.c, out); });
+  return out;
+}
+const fold = s => s.toLowerCase().replace(/ё/g, 'е');
+const hideTip = () => { hideT = setTimeout(() => { tip.style.display = 'none'; card.style.display = 'none'; tipFor = null; }, 180); };
+document.addEventListener('pointerdown', e => { lastPT = e.pointerType; if (!e.target.closest('#tip,#card') && !e.target.closest('.t')) { tip.style.display = 'none'; card.style.display = 'none'; tipFor = null; } });
+document.addEventListener('pointerover', e => { if (e.target.closest('#tip,#card')) { clearTimeout(hideT); return; } const el = e.target.closest('.t'); if (el && e.pointerType === 'mouse') showTip(el); });
+document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && (e.target.closest('.t') || e.target.closest('#tip,#card'))) hideTip(); });
+document.addEventListener('focusin', e => { const el = e.target.closest('.t'); if (el && !el.closest('#tip,#card')) showTip(el); });
 document.addEventListener('focusout', e => { if (e.target.closest('.t')) hideTip(); });
-addEventListener('scroll', () => { if (tipFor && lastPT === 'mouse') { tip.style.display = 'none'; tipFor = null; } }, {passive: true});
+addEventListener('scroll', () => { if (tipFor && lastPT === 'mouse') { tip.style.display = 'none'; card.style.display = 'none'; tipFor = null; } }, {passive: true});
 
 /* events */
 document.addEventListener('click', e => {
@@ -457,18 +618,42 @@ addEventListener('hashchange', goHash);
 try { lang = localStorage.getItem('poe2-lang') || 'en'; if (localStorage.getItem('poe2-hide-was') === '1') { $('#was').checked = false; setWas(false); } } catch (x) {}
 applyLang();
 
-fetch('data.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-  D = d;
+const getJ = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': HTTP ' + r.status); return r.json(); });
+Promise.all([getJ('data.json'), getJ('kw.json').catch(() => ({k: {}, m: []}))]).then(([d, kw]) => {
+  D = d; KW = kw;
+  for (const sl in KW.k) { KWN[KW.k[sl][0]] = sl; }
+  KW.m.forEach(([f, sl]) => { kwMap[f] = sl; });
+  kwRe = KW.m.length ? new RegExp("(?<![\\w'’-])(?:" + KW.m.map(x => escRe(x[0])).join('|') + ")(?![\\w'’-])", 'g') : null;
+  const ruN = d.ruNames || {};
+  const pn = new Set(Object.keys(d.types).concat(Object.keys(ruN)));
+  d.items.forEach(r => { if (r.ty || TPL(r) || r.s === 7 || NODE(r)) subjNames(r).forEach(n => pn.add(n)); });
+  const pl = [...pn].filter(n => n.length > 3 && !KWN[n] && !kwMap[n]).sort((a, b) => b.length - a.length);
+  protRe = pl.length ? new RegExp("(?<![\\w'’-])(?:" + pl.map(escRe).join('|') + ")(?![\\w'’-])", 'g') : null;
   rows = d.items.map(r => {
     r.ruN = parseRu(r.ru);
     if (r.sub) r.sub.forEach(s => s.ruN = parseRu(s.ru));
+    if (kwRe) {
+      const se = new Set(), sr = new Set();
+      r.c = kwify(r.c, se); r.ruN = kwify(r.ruN, sr);
+      if (r.sub) r.sub.forEach(s => { s.c = kwify(s.c, se); s.ruN = kwify(s.ruN, sr); });
+    }
+    const ks = kwSlugs(r.c, kwSlugs(r.ruN, new Set()));
+    (r.sub || []).forEach(s => { kwSlugs(s.c, ks); kwSlugs(s.ruN, ks); });
+    const ruWords = [...ks].map(k => KW.k[k][2]).concat(subjNames(r).map(n => ruN[n] || ''));
     const subTxt = (r.sub || []).map(s => plain(s.c) + ' ' + s.ru).join(' ');
-    r.lc = [r.subj, plain(r.c), r.ru, subTxt, r.p.map(p => p.join(' ')).join(' '), d.sections[r.s], SEC_RU[r.s], r.g].join(' ').toLowerCase().replace(/[{}*~]/g, '');
+    r.lc = fold([r.subj, plain(r.c), r.ru, subTxt, r.p.map(p => p.join(' ')).join(' '), d.sections[r.s], SEC_RU[r.s], r.g, ruWords.join(' ')].join(' ').replace(/[{}*~]/g, ''));
     return r;
+  });
+  rows.forEach(r => {
+    if (!r.subj) return;
+    const ns = subjNames(r);
+    if (r.ty || TPL(r) || r.s === 7 || NODE(r)) ns.forEach(n => (CH[n] = CH[n] || []).push(r));
+    ns.forEach(n => { const k = KWN[n] || kwMap[n]; if (k && !(r.ty || TPL(r))) (CHK[k] = CHK[k] || []).push(r); });
   });
   $('#closing').textContent = d.closing || '';
   applyLang();
   goHash();
+  fetch('previews.json').then(r => r.ok ? r.json() : null).then(p => { PV = p; }).catch(() => {});
 }).catch(err => {
   $('#cnt').textContent = '';
   $('#view').innerHTML = '<p class="empty">Could not load the patch notes (' + esc(err.message) + '). Open this page from a web server such as GitHub Pages, not as a local file.</p>';
