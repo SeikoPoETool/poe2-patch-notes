@@ -69,10 +69,16 @@ main{padding-top:22px;padding-bottom:60px}
 .gh small{font:600 14px "Source Sans 3",sans-serif;color:var(--mute);white-space:nowrap}
 .gd{color:var(--mute);margin:-4px 0 10px;max-width:90ch;font-size:15px}
 .rows{border:1px solid var(--line);border-radius:4px;background:var(--bg2);overflow:hidden}
-.row{display:grid;grid-template-columns:200px 98px minmax(0,1fr) minmax(220px,300px);gap:4px 16px;padding:11px 14px;border-top:1px solid var(--line);position:relative}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:11px 14px;border-top:1px solid var(--line)}
+.part{display:grid;grid-template-columns:98px minmax(0,1fr) minmax(220px,300px);gap:4px 16px;position:relative}
+.part+.part{border-top:1px dashed var(--line);margin-top:9px;padding-top:9px}
+.part.np .tx{grid-column:2/4}
+.pfx{color:var(--gem);font-weight:600;font-size:.92em}
+.cpart{position:relative}
+.cpart+.cpart{border-top:1px dashed #4a3a26}
+.cb{padding:10px 14px 0}
 .row:first-child{border-top:0}
 .row:nth-child(even){background:#ffffff05}
-.row.np .tx{grid-column:3/5}
 .nm{font-weight:700;line-height:1.3}
 .nm .t{text-decoration:none}
 .ty-skill .nm,.ty-support .nm{color:var(--gem)}
@@ -98,7 +104,7 @@ a.t{cursor:pointer}
 .tx .t{color:#efe4cc}
 mark{background:var(--hl);color:inherit;border-radius:2px}
 .pl{position:absolute;right:6px;top:6px;color:var(--mute);text-decoration:none;opacity:0;font-size:13px;padding:2px 6px}
-.row:hover .pl,.pl:focus,.card:hover .pl{opacity:1}
+.part:hover .pl,.pl:focus,.cpart:hover .pl{opacity:1}
 .flash{animation:fl 2.4s ease-out}
 @keyframes fl{from{box-shadow:inset 0 0 0 2px var(--gold2);background:#c9a86a22}to{box-shadow:inset 0 0 0 0 transparent}}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -168,18 +174,15 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:30px}
 footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
-@media(max-width:1000px){.row{grid-template-columns:170px 92px minmax(0,1fr)}.row .ba{grid-column:3}.row.np .tx{grid-column:3}}
+@media(max-width:1000px){.row{grid-template-columns:170px minmax(0,1fr)}.part{grid-template-columns:92px minmax(0,1fr)}.part .ba{grid-column:2}.part.np .tx{grid-column:2}}
 @media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.side{justify-items:start}.cards{grid-template-columns:minmax(0,1fr)}.cnt{margin-left:0}}
 @media(max-width:760px){
- .row{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
- .row .tx,.row .ba,.row.np .tx{grid-column:1/-1}
- .row .bd{justify-self:end}
+ .row{grid-template-columns:minmax(0,1fr);padding:10px 12px}
+ .part{grid-template-columns:minmax(0,1fr)}
+ .part .tx,.part .ba,.part.np .tx{grid-column:1}
 }
 @media(max-width:640px){
  .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
- .row{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
- .row .tx,.row .ba,.row.np .tx{grid-column:1/-1}
- .row .bd{justify-self:end}
  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}
  .chip{flex:none}
  .q{max-width:none}
@@ -265,7 +268,7 @@ const alpha = (a, b) => a.subj.replace(/^The /, '').localeCompare(b.subj.replace
 const bySec = r => ['s' + r.s, D.sections[r.s], SEC_RU[r.s]];
 const TABS = [
  {id:'overview', en:'Overview', ru:'Обзор', f: r => r.s <= 2 && !TPL(r), g: r => r.s === 0 ? ['camp','The campaign','Кампания'] : r.s === 1 ? ['new','New content and features','Новый контент'] : ['league','Conquerors of Wraeclast league','Лига Conquerors of Wraeclast']},
- {id:'skills', en:'Skill gems', ru:'Камни умений', f: r => r.s === 9, g: r => inR(r, 361, 373) ? ['gen','General skill changes','Общие изменения умений'] : inR(r, 374, 440) ? ['gems','Skill gems A–Z','Камни умений A–Z'] : ['gemling','Gemling Legionnaire: Advanced Thaumaturgy quality','Gemling Legionnaire: качество от Advanced Thaumaturgy'], sort: {gems: alpha, gemling: (a, b) => a.kids ? -1 : b.kids ? 1 : alpha(a, b)}},
+ {id:'skills', en:'Skill gems', ru:'Камни умений', f: r => r.s === 9, g: r => inR(r, 361, 373) || r.kids ? ['gen','General skill changes','Общие изменения умений'] : ['gems','Skill gems A–Z','Камни умений A–Z'], sort: {gems: alpha}},
  {id:'supports', en:'Support gems', ru:'Камни поддержки', f: r => r.s === 10, g: r => inR(r, 442, 443) ? ['gen','General support changes','Общие изменения поддержки'] : ['sup','Support gems A–Z','Камни поддержки A–Z'], sort: {sup: alpha}},
  {id:'uniques', en:'Uniques', ru:'Уникальные', f: r => r.s === 11, g: () => ['u','Unique item changes','Изменения уникальных предметов'], sort: {u: alpha}, cards: true, pre: 'u'},
  {id:'ascendancy', en:'Ascendancies', ru:'Восхождения', f: r => r.s === 7, g: r => [r.g, r.g, r.g]},
@@ -331,13 +334,30 @@ function nameCell(r) {
 const kindName = k => { const x = KINDS.find(z => z[0] === k); return lang === 'ru' ? x[2] : x[1]; };
 const pairsHtml = r => r.p.map(([l, b, a]) => '<div class="pr">' + (l ? '<span class="l">' + hl(l) + '</span>' : '') + '<span class="v"><span class="b">' + hl(b) + '</span><span class="ar">→</span><span class="a">' + hl(a) + '</span></span></div>').join('');
 const subsHtml = r => r.sub ? '<ul>' + r.sub.map(s => '<li>' + R(lang === 'ru' ? s.ruN : s.c) + '</li>').join('') + '</ul>' : '';
-const rowHtml = r => '<article class="row k-' + r.k + (r.p.length ? '' : ' np') + (r.ty ? ' ty-' + r.ty : '') + '" id="' + r.id + '">' +
-  '<div class="nm">' + nameCell(r) + '</div><div><span class="bd">' + kindName(r.k) + '</span></div>' +
-  '<div class="tx">' + R(body(r)) + subsHtml(r) + '</div>' + (r.p.length ? '<div class="ba" aria-label="' + T().ba + '">' + pairsHtml(r) + '</div>' : '') +
-  '<a class="pl" href="#' + r.id + '" aria-label="Link">#</a></article>';
-const cardHtml = r => '<article class="card k-' + r.k + '" id="' + r.id + '"><div class="plate"><span class="nm">' + nameCell(r) + '</span><span class="bd">' + kindName(r.k) + '</span></div>' +
-  '<div class="tx">' + R(body(r)) + subsHtml(r) + '</div>' + (r.p.length ? '<div class="ba">' + pairsHtml(r) + '</div>' : '<div style="height:8px"></div>') + '<a class="pl" href="#' + r.id + '" aria-label="Link">#</a></article>';
-const namesHtml = (list, cls) => '<div class="names ' + cls + '">' + list.map(r => term(r.subj, slugOf(r.subj), hl(r.subj))).join('') + '</div>';
+/* one entry per name: every change to the same thing sits under one heading */
+const ekey = r => !r.subj ? r.id : r.s === 7 && r.subj.includes(' — ') ? r.subj.split(' — ')[1] : r.subj;
+// groups: [{rows}] in display order -> each gets .es (entries) and .n (changes shown); an entry lives in the first group its name appears in
+function mergeGroups(groups) {
+  const by = new Map();
+  groups.forEach(g => {
+    g.es = [];
+    g.rows.forEach(r => { const k = ekey(r); let e = by.get(k); if (!e) { e = []; by.set(k, e); g.es.push(e); } e.push(r); });
+  });
+  groups.forEach(g => { g.n = g.es.reduce((a, e) => a + e.length, 0); });
+  return groups.filter(g => g.es.length);
+}
+const entries = list => mergeGroups([{rows: list}]).flatMap(g => g.es);
+const pfx = r => r.parent === 'c441' ? '<span class="pfx">' + T().gem + ':</span> ' : '';
+const partHtml = r => '<div class="part k-' + r.k + (r.p.length ? '' : ' np') + '" id="' + r.id + '"><div><span class="bd">' + kindName(r.k) + '</span></div>' +
+  '<div class="tx">' + pfx(r) + R(body(r)) + subsHtml(r) + '</div>' + (r.p.length ? '<div class="ba" aria-label="' + T().ba + '">' + pairsHtml(r) + '</div>' : '') +
+  '<a class="pl" href="#' + r.id + '" aria-label="Link">#</a></div>';
+const rowHtml = rs => '<article class="row' + (rs[0].ty ? ' ty-' + rs[0].ty : '') + '"><div class="nm">' + nameCell(rs[0]) + '</div><div class="parts">' + rs.map(partHtml).join('') + '</div></article>';
+const cardHtml = rs => { const r = rs[0], multi = rs.length > 1;
+  return '<article class="card k-' + r.k + '"><div class="plate"><span class="nm">' + nameCell(r) + '</span>' + (multi ? '' : '<span class="bd">' + kindName(r.k) + '</span>') + '</div>' +
+    rs.map(x => '<div class="cpart k-' + x.k + '" id="' + x.id + '">' + (multi ? '<div class="cb"><span class="bd">' + kindName(x.k) + '</span></div>' : '') +
+      '<div class="tx">' + pfx(x) + R(body(x)) + subsHtml(x) + '</div>' + (x.p.length ? '<div class="ba">' + pairsHtml(x) + '</div>' : '<div style="height:8px"></div>') +
+      '<a class="pl" href="#' + x.id + '" aria-label="Link">#</a></div>').join('') + '</article>'; };
+const namesHtml = (list, cls) => { const seen = new Set(); return '<div class="names ' + cls + '">' + list.filter(r => !seen.has(r.subj) && seen.add(r.subj)).map(r => term(r.subj, slugOf(r.subj), hl(r.subj))).join('') + '</div>'; };
 const grpHead = (lab, n, total) => '<div class="gh"><h2>' + hl(lab) + '</h2><small>' + (n === total ? n : n + ' ' + T().of + ' ' + total) + '</small></div>';
 
 const match = r => (!kind || r.k === kind) && tokens.every(t => r.lc.includes(t));
@@ -373,12 +393,11 @@ function renderTab(t) {
       if (nl.length) h += '<section class="grp">' + grpHead(lab, nl.length, b - a + 1) + namesHtml(nl, a === 13 ? 'u' : 'g') + '</section>';
     });
   }
-  const tot = {}; groupsOf(t, all).forEach(g => tot[g.key] = g.rows.length);
-  groupsOf(t, list).forEach(g => {
-    const lead = g.key === 'gemling' ? g.rows.find(r => r.kids) : null;
-    const rs = g.rows.filter(r => r !== lead);
-    h += '<section class="grp">' + grpHead(g.lab, g.rows.length, tot[g.key]) + (lead ? '<p class="gd">' + R(body(lead)) + '</p>' : '') +
-      (t.cards ? '<div class="cards">' + rs.map(cardHtml).join('') + '</div>' : '<div class="rows">' + rs.map(rowHtml).join('') + '</div>') + '</section>';
+  const tot = {}; mergeGroups(groupsOf(t, all)).forEach(g => tot[g.key] = g.n);
+  mergeGroups(groupsOf(t, list)).forEach(g => {
+    const es = g.es;
+    h += '<section class="grp">' + grpHead(g.lab, g.n, tot[g.key]) +
+      (t.cards ? '<div class="cards">' + es.map(cardHtml).join('') + '</div>' : '<div class="rows">' + es.map(rowHtml).join('') + '</div>') + '</section>';
   });
   return h;
 }
@@ -394,10 +413,10 @@ function tallyHtml() {
 function renderSearch() {
   const list = rows.filter(match);
   let h = '';
-  TABS.filter(t => !['overview', 'added', 'removed', 'all'].includes(t.id)).concat([tabOf('overview')]).forEach(t => {
-    const l = list.filter(r => homeTab(r) === t && !(t.id === 'overview' && TPL(r)));
-    if (!l.length) return;
-    h += '<section class="grp">' + grpHead(t[lang], l.length, l.length) + '<div class="rows">' + l.map(rowHtml).join('') + '</div></section>';
+  const gs = TABS.filter(t => !['overview', 'added', 'removed', 'all'].includes(t.id)).concat([tabOf('overview')])
+    .map(t => ({t, rows: list.filter(r => homeTab(r) === t && !(t.id === 'overview' && TPL(r)))}));
+  mergeGroups(gs).forEach(g => {
+    h += '<section class="grp">' + grpHead(g.t[lang], g.n, g.n) + '<div class="rows">' + g.es.map(rowHtml).join('') + '</div></section>';
   });
   const tp = list.filter(TPL);
   if (tp.length) h += '<section class="grp">' + grpHead(T().newS + ' / ' + T().newP + ' / ' + T().newU, tp.length, tp.length) + namesHtml(tp, 'g') + '</section>';
