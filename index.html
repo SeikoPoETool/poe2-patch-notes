@@ -74,6 +74,8 @@ main{padding-top:22px;padding-bottom:60px}
 .part+.part{border-top:1px dashed var(--line);margin-top:9px;padding-top:9px}
 .part.np .tx{grid-column:2/4}
 .pfx{color:var(--gem);font-weight:600;font-size:.92em}
+.d8p{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:#1a1206;background:#f2c14e;border-radius:3px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.part.o-d8{background:linear-gradient(90deg,#f2c14e14,transparent 60%);box-shadow:inset 3px 0 0 #f2c14e;padding-left:8px;margin-left:-8px}
 .cpart{position:relative}
 .cpart+.cpart{border-top:1px dashed #4a3a26}
 .cb{padding:10px 14px 0}
@@ -240,47 +242,51 @@ const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const L = {
  en: {h1:'Path of Exile 2 1.0.0 patch notes', lead:'Every change of the full release, sorted by what it touches: gems, uniques, ascendancies and mechanics, with old and new values side by side.',
-  src:'Text from <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db</a>, translated from the Tencent (China) notes (<a href="https://poe2db.tw/cn/Version_1.0.0" target="_blank" rel="noopener">original</a>). Names new in 1.0 have no official English yet and may differ from GGG\'s wording. Verdicts (buff, nerf…) are our reading of each change.',
+  src:'Text: the official <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">Path of Exile 2 1.0.0 patch notes</a> by Grinding Gear Games, including the update of 8 December (marked). Verdicts (buff, nerf…) and before → after values are our reading of each change.',
   q:'Search every section: Spark, Headhunter, Oracle, Armour Break…', was:'Old values in text', all:'All', changes:'changes', of:'of', found:'found in all sections', none:'Nothing matches', reset:'Clear search',
   figs:['changes','buffs','nerfs','reworks','removed'], tip:{skill:'Skill gem', support:'Support gem', unique:'Unique item', passive:'Passive skill', item:'Item'}, name:'In-game name', open:'Open on poe2db ↗', ru:'RU',
   tallyH:'Where the patch hits', tallyP:'Changes per area, coloured by verdict. Click a row to open it.', ba:'Before → after',
-  foot:'Patch note text: <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db.tw</a>, CC BY-NC-SA 3.0. Russian translation and verdicts are unofficial. Fan page, not affiliated with Grinding Gear Games.',
-  newU:'New uniques', newS:'New skill gems', newP:'New support gems', gem:'Gemling quality', results:'Search results',
+  foot:'Patch note text: <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">pathofexile2.com</a> © Grinding Gear Games. Item and gem cards, game-term descriptions: <a href="https://poe2db.tw/us/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0). Russian translation and verdicts are unofficial. Fan page, not affiliated with Grinding Gear Games.',
+  newU:'New uniques', newS:'New skill gems', newP:'New support gems', d8:'8 Dec update', gem:'Gemling quality', results:'Search results',
   cch:'Changes in 1.0.0', cnone:'New in 1.0: no English data on poe2db yet.', cfoot:'Card: poe2db data from before 1.0. Values changed by the patch are shown as old → new.', cfoot2:'No poe2db card for this name.', qh:'Additional Effects From Quality:',
   inPatch:'in the patch notes:', kwt:'Game term', kfoot:'In-game description (poe2db, before 1.0).', kcust:'Short explanation written for this page, not in-game text.', newx:'New in 1.0: no data on poe2db yet.', cats:{base:'Item base type', item:'Item / crafting', quest:'Quest / area', ui:'Interface', mtx:'Shop / cosmetics', league:'League content', endgame:'Endgame', campaign:'Campaign', content:'Game content'}, nodesc:'No in-game description on poe2db.', pdb:'us'},
  ru: {h1:'Path of Exile 2 1.0.0: список изменений', lead:'Все изменения полного релиза по разделам: камни умений, уникальные предметы, Восхождения и механики — со старыми и новыми значениями рядом.',
-  src:'Текст с <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db</a>, переведённый с китайских (Tencent) патчноутов (<a href="https://poe2db.tw/cn/Version_1.0.0" target="_blank" rel="noopener">оригинал</a>). У новых названий 1.0 ещё нет официального английского варианта. Игровые термины оставлены на английском: наведите на них, чтобы увидеть русский вариант. Оценки (бафф, нерф…) — наше прочтение изменений.',
+  src:'Текст: официальные <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">патчноуты Path of Exile 2 1.0.0</a> от Grinding Gear Games, включая обновление от 8 декабря (отмечено). Перевод на русский неофициальный; игровые термины оставлены на английском — наведите, чтобы увидеть описание. Оценки (бафф, нерф…) и «было → стало» — наше прочтение изменений.',
   q:'Поиск по всем разделам: Spark, Headhunter, Oracle, Armour Break, отравление…', was:'Старые значения в тексте', all:'Все', changes:'изменений', of:'из', found:'найдено во всех разделах', none:'Ничего не найдено', reset:'Очистить поиск',
   figs:['изменений','баффов','нерфов','переработок','удалено'], tip:{skill:'Камень умения', support:'Камень поддержки', unique:'Уникальный предмет', passive:'Пассивное умение', item:'Предмет'}, name:'Игровое название', open:'Открыть на poe2db ↗', ru:'RU',
   tallyH:'Что затронуто сильнее всего', tallyP:'Число изменений по разделам, цветом — оценка. Нажмите на строку, чтобы открыть раздел.', ba:'Было → стало',
-  foot:'Текст патчноутов: <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">poe2db.tw</a>, CC BY-NC-SA 3.0. Русский перевод и оценки неофициальные. Фанатская страница, не связана с Grinding Gear Games.',
-  newU:'Новые уникальные предметы', newS:'Новые камни умений', newP:'Новые камни поддержки', gem:'Качество Gemling', results:'Результаты поиска',
+  foot:'Текст патчноутов: <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">pathofexile2.com</a> © Grinding Gear Games. Карточки предметов и камней, описания терминов: <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0). Русский перевод и оценки неофициальные. Фанатская страница, не связана с Grinding Gear Games.',
+  newU:'Новые уникальные предметы', newS:'Новые камни умений', newP:'Новые камни поддержки', d8:'Обновление 8.12', gem:'Качество Gemling', results:'Результаты поиска',
   cch:'Изменения в 1.0.0', cnone:'Новинка 1.0: на poe2db данных пока нет.', cfoot:'Карточка: данные poe2db до 1.0, официальный русский текст игры. Значения, изменённые патчем, показаны как было → стало.', cfoot2:'Для этого названия на poe2db нет карточки.', qh:'Дополнительные эффекты от качества:',
   inPatch:'в патчноутах:', kwt:'Игровой термин', kfoot:'Описание из игры (poe2db, до 1.0).', kcust:'Краткое пояснение для этой страницы, не текст игры.', newx:'Новинка 1.0: на poe2db данных пока нет.', cats:{base:'Базовый тип предмета', item:'Предмет / крафт', quest:'Квест / локация', ui:'Интерфейс', mtx:'Магазин / косметика', league:'Контент лиги', endgame:'Эндгейм', campaign:'Кампания', content:'Игровой контент'}, nodesc:'На poe2db нет игрового описания.', pdb:'ru'}
 };
 const KINDS = [['B','Buff','Бафф'],['N','Nerf','Нерф'],['M','Mixed','Смешанно'],['W','Rework','Переработка'],['A','New','Новое'],['R','Removed','Удалено'],['C','Changed','Изменено'],['F','Fix','Исправление'],['T','QoL / text','QoL / текст']];
-const SEC_RU = ['Обновление 1.0.0 — полный релиз Path of Exile 2','Новый контент и функции','Лига Conquerors of Wraeclast','Эндгейм','Лиговые механики','Общие изменения и улучшения','Изменения персонажа','Восхождения','Дерево пассивных умений','Камни умений','Камни поддержки','Уникальные предметы','Предметы','Монстры','Квесты','Интерфейс','Микротранзакции','Исправления ошибок'];
-const num = r => parseInt(r.id.slice(1));
-const inR = (r, a, b) => { const n = num(r); return n >= a && n <= b; };
-const TPL = r => r.s === 1 && inR(r, 13, 210);
-const NODE = r => r.s === 8 && (inR(r, 303, 306) || num(r) === 319 || inR(r, 330, 353));
+const SEC_RU = ['Обновление 1.0.0 — Path of Exile 2: полный релиз','Кампания из шести актов','Лига Conquerors of Wraeclast','Новые платформы и языки','Новый класс: Дуэлянт (Duelist)','Новый класс: Тень (Shadow)','Другие новые умения','Уникальные предметы','Изменения персонажа','Изменения Восхождений','Изменения дерева пассивных умений','Изменения умений','Изменения камней поддержки','Изменения предметов','Изменения эндгейма','Изменения лиг','Изменения монстров','Изменения квестов','Изменения интерфейса','Изменения микротранзакций','Общие изменения и улучшения','Исправления ошибок'];
+const GRP_RU = g => g.replace(/^Bug Fixes — /, 'Исправления — ').replace(/^(\w+) Skill Changes$/, 'Умения: $1').replace('Updated Patch Notes:', 'Обновления от 8 декабря')
+  .replace('Skill Gems', 'камни умений').replace('Support Gems', 'камни поддержки').replace('User Interface', 'интерфейс').replace('Endgame', 'эндгейм').replace('Microtransactions', 'микротранзакции')
+  .replace('Leagues', 'лиги').replace('Ascendancy Classes', 'классы Восхождения').replace(/Items$/, 'предметы').replace('Character', 'персонаж').replace('Campaign', 'кампания').replace('Audio', 'звук').replace('Monsters', 'монстры').replace('Passive Skill Tree', 'дерево пассивов');
+const ASC_S = 9, PAS_S = 10, GEMLING = 'g333';
+const TPL = r => !!r.tpl;
+const NODE = r => !!r.node;
 const alpha = (a, b) => a.subj.replace(/^The /, '').localeCompare(b.subj.replace(/^The /, ''));
 const bySec = r => ['s' + r.s, D.sections[r.s], SEC_RU[r.s]];
+const enTxt = r => plain(r.c);
 const TABS = [
- {id:'overview', en:'Overview', ru:'Обзор', f: r => r.s <= 2 && !TPL(r), g: r => r.s === 0 ? ['camp','The campaign','Кампания'] : r.s === 1 ? ['new','New content and features','Новый контент'] : ['league','Conquerors of Wraeclast league','Лига Conquerors of Wraeclast']},
- {id:'skills', en:'Skill gems', ru:'Камни умений', f: r => r.s === 9, g: r => inR(r, 361, 373) || r.kids ? ['gen','General skill changes','Общие изменения умений'] : ['gems','Skill gems A–Z','Камни умений A–Z'], sort: {gems: alpha}},
- {id:'supports', en:'Support gems', ru:'Камни поддержки', f: r => r.s === 10, g: r => inR(r, 442, 443) ? ['gen','General support changes','Общие изменения поддержки'] : ['sup','Support gems A–Z','Камни поддержки A–Z'], sort: {sup: alpha}},
- {id:'uniques', en:'Uniques', ru:'Уникальные', f: r => r.s === 11, g: () => ['u','Unique item changes','Изменения уникальных предметов'], sort: {u: alpha}, cards: true, pre: 'u'},
- {id:'ascendancy', en:'Ascendancies', ru:'Восхождения', f: r => r.s === 7, g: r => [r.g, r.g, r.g]},
- {id:'passives', en:'Passive tree', ru:'Пассивы', f: r => r.s === 8, g: r => inR(r, 303, 306) || num(r) === 319 ? ['ks','Keystones','Ключевые умения'] : inR(r, 307, 318) ? ['newp','New passive skills','Новые пассивы'] : inR(r, 330, 353) ? ['not','Notables','Значимые пассивы'] : ['gen','General and small passives','Общее и малые пассивы']},
- {id:'mechanics', en:'Mechanics', ru:'Механики', f: r => [6, 3, 4, 13].includes(r.s), g: bySec},
- {id:'items', en:'Items & crafting', ru:'Предметы и крафт', f: r => r.s === 12, g: r => { const n = num(r); return [672,673,674,675,676,691,738,765,766].includes(n) ? ['cr','Currency and crafting','Валюта и крафт'] : n >= 677 && n <= 702 ? ['ru','Runes and idols','Руны и идолы'] : (n >= 703 && n <= 721) ? ['wb','Weapons and base types','Оружие и базовые типы'] : n >= 727 && n <= 745 ? ['jw','Jewels','Самоцветы'] : ['md','Item modifiers','Модификаторы предметов']; }},
- {id:'added', en:'Added', ru:'Добавлено', f: r => r.k === 'A', g: bySec, pre: 'a'},
+ {id:'overview', en:'Overview', ru:'Обзор', f: r => [0, 1, 2, 3].includes(r.s) || r.o === 'd8', g: r => r.o === 'd8' ? ['d8','Updates for 8th December','Обновления от 8 декабря'] : bySec(r), first: 'd8'},
+ {id:'classes', en:'Duelist & Shadow', ru:'Дуэлянт и Тень', f: r => [4, 5, 6].includes(r.s) && !TPL(r), g: bySec, pre: 'c'},
+ {id:'skills', en:'Skill gems', ru:'Камни умений', f: r => r.s === 11 || r.parent === GEMLING, g: r => r.parent === GEMLING ? ['gem','Gemling Legionnaire: quality changes','Gemling Legionnaire: изменения качества'] : r.g ? [r.g, r.g, GRP_RU(r.g)] : ['gen','General skill changes','Общие изменения умений'], last: 'gem'},
+ {id:'supports', en:'Support gems', ru:'Камни поддержки', f: r => r.s === 12 && !TPL(r), g: r => r.ty ? ['sup','Support gems A–Z','Камни поддержки A–Z'] : ['gen','General support changes','Общие изменения поддержки'], sort: {sup: alpha}, pre: 'p'},
+ {id:'uniques', en:'Uniques', ru:'Уникальные', f: r => r.s === 7 && !TPL(r), g: r => /^Reworked/i.test(enTxt(r)) ? ['rw','Reworked uniques','Переработанные уникальные'] : /^Rebalanced/i.test(enTxt(r)) ? ['rb','Rebalanced uniques','Перебалансированные уникальные'] : ['u','Other unique changes','Другие изменения уникальных'], sort: {rw: alpha, rb: alpha, u: alpha}, cards: true, pre: 'u'},
+ {id:'ascendancy', en:'Ascendancies', ru:'Восхождения', f: r => r.s === ASC_S && r.parent !== GEMLING, g: r => r.g ? [r.g, r.g, r.g] : ['gen','General','Общее']},
+ {id:'passives', en:'Passive tree', ru:'Пассивы', f: r => r.s === PAS_S, g: r => /Keystone/.test(enTxt(r)) ? ['ks','Keystones','Ключевые умения'] : /^Added \d+ new/.test(enTxt(r)) ? ['newp','New passive skills','Новые пассивы'] : ['gen','General passive tree changes','Общие изменения дерева']},
+ {id:'mechanics', en:'Mechanics', ru:'Механики', f: r => [8, 14, 15, 16].includes(r.s), g: bySec},
+ {id:'items', en:'Items & crafting', ru:'Предметы и крафт', f: r => r.s === 13, g: r => { const t = enTxt(r); return /\b(Rune|Idol|Socketable|Soul Core)/.test(t) ? ['ru','Runes, idols and socketables','Руны, идолы и вставки'] : /Jewel/.test(t) ? ['jw','Jewels','Самоцветы'] : /\b(Orbs?|Omens?|Essences?|Catalysts?|Alloys?|Allow|Flux(es)?|Liquid|Currency|Exalted|Vaal|Regal|Annul|Fracturing|Distilled|Tablets?|Waystones?)\b/.test(t) ? ['cr','Currency and crafting','Валюта и крафт'] : /\b(base item|base type|implicit|Swords?|Maces?|Crossbows?|Quarterstaff|Quarterstaves|Spears?|Bows?|Shields?|Bucklers?|Wands?|Staff|Staves|Daggers?|Claws?|Flails?|Sceptres?|Foci|Focus|Body Armour|Gloves|Boots|Helmets?|Quivers?|Traps?)\b/i.test(t) ? ['wb','Weapons and base types','Оружие и базовые типы'] : ['md','Item modifiers and other','Модификаторы и прочее']; }},
+ {id:'added', en:'Added', ru:'Добавлено', f: r => r.k === 'A' && !TPL(r), g: bySec, pre: 'a'},
  {id:'removed', en:'Removed', ru:'Удалено', f: r => r.k === 'R', g: bySec},
- {id:'other', en:'UI, quests & fixes', ru:'Интерфейс, квесты, фиксы', f: r => [5, 14, 15, 16, 17].includes(r.s), g: bySec},
+ {id:'other', en:'UI, quests & fixes', ru:'Интерфейс, квесты, фиксы', f: r => [17, 18, 19, 20, 21].includes(r.s) && r.o !== 'd8', g: r => r.s === 21 && r.g ? [r.g, r.g, GRP_RU(r.g)] : bySec(r)},
  {id:'all', en:'All changes', ru:'Все изменения', f: () => true, g: bySec}
 ];
-const AREAS = ['skills','supports','uniques','ascendancy','passives','mechanics','items','other'];
+const AREAS = ['classes','skills','supports','uniques','ascendancy','passives','mechanics','items','other'];
 
 let D = null, rows = [], lang = 'en', tab = 'overview', kind = '', tokens = [], re = null, hl = (s) => esc(s);
 const T = () => L[lang];
@@ -319,15 +325,15 @@ const body = r => lang === 'ru' ? r.ruN : r.c;
 const subName = r => r.subj.split(/ → | — |, | \/ /)[0];
 const subjNames = r => {
   if (!r.subj) return [];
-  if (r.s === 7 && r.subj.includes(' — ')) { const p = r.subj.split(' — ')[1]; return p.split(/, | \/ /); }
+  if (r.s === ASC_S && r.subj.includes(' — ')) { const p = r.subj.split(' — ')[1]; return p.split(/, | \/ /); }
   const ns = [subName(r)], m = r.subj.match(/→ ([^,]+)$/); if (m) ns.push(m[1].trim());
   return ns;
 };
 
 function nameCell(r) {
   if (!r.subj) return '';
-  if (r.s === 8 && !NODE(r)) return hl(r.subj);
-  if (r.s === 7 && r.subj.includes(' — ')) { const p = r.subj.split(' — ')[1], n = p.split(/, | \/ /)[0]; return term(n, slugOf(n), hl(n)) + (p.length > n.length ? '<small>' + hl(p.slice(n.length).replace(/^, /, '')) + '</small>' : ''); }
+  if (r.s === PAS_S && !NODE(r)) return hl(r.subj);
+  if (r.s === ASC_S && r.subj.includes(' — ')) { const p = r.subj.split(' — ')[1], n = p.split(/, | \/ /)[0]; return term(n, slugOf(n), hl(n)) + (p.length > n.length ? '<small>' + hl(p.slice(n.length).replace(/^, /, '')) + '</small>' : ''); }
   const nm = subName(r), rest = r.subj.slice(nm.length);
   return term(nm, slugOf(nm), hl(nm)) + (rest ? '<small>' + hl(rest.replace(/^ — /, '').replace(/^, /, '')) + '</small>' : '');
 }
@@ -335,7 +341,7 @@ const kindName = k => { const x = KINDS.find(z => z[0] === k); return lang === '
 const pairsHtml = r => r.p.map(([l, b, a]) => '<div class="pr">' + (l ? '<span class="l">' + hl(l) + '</span>' : '') + '<span class="v"><span class="b">' + hl(b) + '</span><span class="ar">→</span><span class="a">' + hl(a) + '</span></span></div>').join('');
 const subsHtml = r => r.sub ? '<ul>' + r.sub.map(s => '<li>' + R(lang === 'ru' ? s.ruN : s.c) + '</li>').join('') + '</ul>' : '';
 /* one entry per name: every change to the same thing sits under one heading */
-const ekey = r => !r.subj ? r.id : r.s === 7 && r.subj.includes(' — ') ? r.subj.split(' — ')[1] : r.subj;
+const ekey = r => !r.subj ? r.id : r.s === ASC_S && r.subj.includes(' — ') ? r.subj.split(' — ')[1] : r.subj;
 // groups: [{rows}] in display order -> each gets .es (entries) and .n (changes shown); an entry lives in the first group its name appears in
 function mergeGroups(groups) {
   const by = new Map();
@@ -347,9 +353,10 @@ function mergeGroups(groups) {
   return groups.filter(g => g.es.length);
 }
 const entries = list => mergeGroups([{rows: list}]).flatMap(g => g.es);
-const pfx = r => r.parent === 'c441' ? '<span class="pfx">' + T().gem + ':</span> ' : '';
-const partHtml = r => '<div class="part k-' + r.k + (r.p.length ? '' : ' np') + '" id="' + r.id + '"><div><span class="bd">' + kindName(r.k) + '</span></div>' +
-  '<div class="tx">' + pfx(r) + R(body(r)) + subsHtml(r) + '</div>' + (r.p.length ? '<div class="ba" aria-label="' + T().ba + '">' + pairsHtml(r) + '</div>' : '') +
+const pfx = r => r.parent === GEMLING ? '<span class="pfx">' + T().gem + ':</span> ' : '';
+const d8 = r => r.o === 'd8' ? '<span class="d8p">' + T().d8 + '</span> ' : '';
+const partHtml = r => '<div class="part k-' + r.k + (r.p.length ? '' : ' np') + (r.o === 'd8' ? ' o-d8' : '') + '" id="' + r.id + '"><div><span class="bd">' + kindName(r.k) + '</span></div>' +
+  '<div class="tx">' + d8(r) + pfx(r) + R(body(r)) + subsHtml(r) + '</div>' + (r.p.length ? '<div class="ba" aria-label="' + T().ba + '">' + pairsHtml(r) + '</div>' : '') +
   '<a class="pl" href="#' + r.id + '" aria-label="Link">#</a></div>';
 const rowHtml = rs => '<article class="row' + (rs[0].ty ? ' ty-' + rs[0].ty : '') + '"><div class="nm">' + nameCell(rs[0]) + '</div><div class="parts">' + rs.map(partHtml).join('') + '</div></article>';
 const cardHtml = rs => { const r = rs[0], multi = rs.length > 1;
@@ -380,19 +387,19 @@ function groupsOf(t, list) {
   const order = [], map = {};
   list.forEach(r => { const g = t.g(r); if (!map[g[0]]) { map[g[0]] = {key: g[0], lab: lang === 'ru' ? g[2] : g[1], rows: []}; order.push(map[g[0]]); } map[g[0]].rows.push(r); });
   order.forEach(g => { const s = t.sort && t.sort[g.key]; if (s) g.rows.sort(s); });
+  if (t.first) order.sort((a, b) => (b.key === t.first) - (a.key === t.first));
+  if (t.last) order.sort((a, b) => (a.key === t.last) - (b.key === t.last));
   return order;
 }
 function renderTab(t) {
   const all = rows.filter(r => t.f(r) && !(t.pre === 'a' && TPL(r))), list = all.filter(match);
   let h = '';
   if (t.id === 'overview' && !kind) h += tallyHtml();
-  if (t.pre === 'u') { const nu = rows.filter(r => TPL(r) && inR(r, 13, 79) && match(r)); if (nu.length) h += '<section class="grp">' + grpHead(T().newU, nu.length, 67) + namesHtml(nu, 'u') + '</section>'; }
-  if (t.pre === 'a') {
-    [[T().newS, 80, 130], [T().newP, 131, 210], [T().newU, 13, 79]].forEach(([lab, a, b]) => {
-      const nl = rows.filter(r => inR(r, a, b) && r.s === 1 && match(r));
-      if (nl.length) h += '<section class="grp">' + grpHead(lab, nl.length, b - a + 1) + namesHtml(nl, a === 13 ? 'u' : 'g') + '</section>';
-    });
-  }
+  const tplList = (lab, f, cls) => { const al = rows.filter(r => TPL(r) && f(r)), nl = al.filter(match); if (nl.length) h += '<section class="grp">' + grpHead(lab, nl.length, al.length) + namesHtml(nl, cls) + '</section>'; };
+  if (t.pre === 'u') tplList(T().newU, r => r.tpl === 'u', 'u');
+  if (t.pre === 'p') tplList(T().newP, r => r.tpl === 'p', 'g');
+  if (t.pre === 'c') [4, 5, 6].forEach(sec => tplList((lang === 'ru' ? SEC_RU[sec] : D.sections[sec]) + ' — ' + T().newS.toLowerCase(), r => r.s === sec, 'g'));
+  if (t.pre === 'a') { tplList(T().newS, r => r.tpl === 's', 'g'); tplList(T().newP, r => r.tpl === 'p', 'g'); tplList(T().newU, r => r.tpl === 'u', 'u'); }
   const tot = {}; mergeGroups(groupsOf(t, all)).forEach(g => tot[g.key] = g.n);
   mergeGroups(groupsOf(t, list)).forEach(g => {
     const es = g.es;
@@ -650,7 +657,7 @@ Promise.all([getJ('data.json'), getJ('kw.json').catch(() => ({k: {}, m: []}))]).
   // names (gems, uniques, nodes, bases, terms the RU text marks) get a hover in any language; game-term forms after them
   const pn = new Set(Object.keys(d.types).concat(Object.keys(ruN)));
   d.items.forEach(r => {
-    if (r.ty || TPL(r) || r.s === 7 || NODE(r)) subjNames(r).forEach(n => pn.add(n));
+    if (r.ty || TPL(r) || r.s === ASC_S || NODE(r)) subjNames(r).forEach(n => pn.add(n));
     [r.ru].concat((r.sub || []).map(x => x.ru || '')).forEach(x => { for (const mm of x.matchAll(/\{([^{}]+)\}/g)) pn.add(mm[1]); });
   });
   pn.forEach(n => { if (n.length > 3 && /^[A-Z]/.test(n) && (ruN[n] || !kwMap[n])) nameMap[n] = n; });
@@ -674,7 +681,7 @@ Promise.all([getJ('data.json'), getJ('kw.json').catch(() => ({k: {}, m: []}))]).
   rows.forEach(r => {
     if (!r.subj) return;
     const ns = subjNames(r);
-    if (r.ty || TPL(r) || r.s === 7 || NODE(r)) ns.forEach(n => (CH[n] = CH[n] || []).push(r));
+    if (r.ty || TPL(r) || r.s === ASC_S || NODE(r)) ns.forEach(n => (CH[n] = CH[n] || []).push(r));
     if (r.k === 'A') ns.forEach(n => NEWN.add(n));
     ns.forEach(n => { const k = KWN[n] || kwMap[n]; if (k && !(r.ty || TPL(r))) (CHK[k] = CHK[k] || []).push(r); });
   });
