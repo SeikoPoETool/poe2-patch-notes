@@ -27,8 +27,8 @@ h1,h2,h3,.cin{font-family:Cinzel,Forum,Georgia,serif;letter-spacing:-.005em}
 header.top{padding-top:clamp(22px,3.5vw,44px);padding-bottom:18px}
 .hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 40px;align-items:end}
 h1{margin:0 0 8px;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--gold2);font-weight:700;text-wrap:balance}
-.lead{margin:0;font-size:17px;max-width:62ch}
-.src{margin:10px 0 0;color:var(--mute);font-size:14px;max-width:72ch}
+.lead{margin:0;font-size:19px;max-width:62ch}
+.src{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:72ch}
 .src a{color:var(--ink)}
 .side{display:grid;gap:14px;justify-items:end}
 .lang{display:inline-flex;border:1px solid var(--gold);border-radius:4px;overflow:hidden;background:var(--bg2)}
@@ -37,7 +37,11 @@ h1{margin:0 0 8px;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--
 .figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 18px;width:100%}
 .figs div{border-top:1px solid var(--line);padding-top:6px}
 .figs b{display:block;font:700 clamp(22px,2.6vw,30px)/1.05 Cinzel,Forum,Georgia,serif}
-.figs span{color:var(--mute);font-size:13.5px}
+.figs span{color:var(--mute);font-size:15px}
+.app{display:block;max-width:40ch;text-align:right;font-size:13.5px;line-height:1.4;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:7px 11px}
+.app b{color:var(--ink);font-weight:600}
+.app .ghl{white-space:nowrap;color:var(--gold2)}
+.app:hover,.app:focus-visible{color:var(--ink);border-color:var(--gold)}
 .orn{height:14px;margin:16px 0 0;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent) center/100% 1px no-repeat;position:relative}
 .orn::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;rotate:45deg;background:var(--bg);border:1px solid var(--gold2)}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
@@ -178,7 +182,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
 @media(max-width:1000px){.row{grid-template-columns:170px minmax(0,1fr)}.part{grid-template-columns:92px minmax(0,1fr)}.part .ba{grid-column:2}.part.np .tx{grid-column:2}}
-@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.side{justify-items:start}.cards{grid-template-columns:minmax(0,1fr)}.cnt{margin-left:0}}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.side{justify-items:start}.app{text-align:left}.cards{grid-template-columns:minmax(0,1fr)}.cnt{margin-left:0}}
 @media(max-width:760px){
  .row{grid-template-columns:minmax(0,1fr);padding:10px 12px}
  .part{grid-template-columns:minmax(0,1fr)}
@@ -204,6 +208,7 @@ footer a{color:var(--ink)}
     <p class="src" id="src"></p>
    </div>
    <div class="side">
+    <a class="app" id="app" href="https://github.com/SeikoPoETool/poe2-craft-planner" target="_blank" rel="noopener"></a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
     <div class="figs" id="figs"></div>
    </div>
@@ -250,7 +255,8 @@ const L = {
   foot:'Patch note text: <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">pathofexile2.com</a> © Grinding Gear Games. Item and gem cards, game-term descriptions: <a href="https://poe2db.tw/us/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0). Russian translation and verdicts are unofficial. Fan page, not affiliated with Grinding Gear Games.',
   newU:'New uniques', newS:'New skill gems', newP:'New support gems', ascNote:'Duelist and Shadow get two new Ascendancy classes each. Their Ascendancy passive skills are not published yet: GGG will release the 1.0 passive tree data shortly before the 11 December launch, and they will be added here then.', gem:'Gemling quality', results:'Search results',
   cch:'Changes in 1.0.0', cnone:'New in 1.0: no English data on poe2db yet.', cfoot:'Card: poe2db data from before 1.0. Values changed by the patch are shown as old → new.', cfoot2:'No poe2db card for this name.', qh:'Additional Effects From Quality:',
-  inPatch:'in the patch notes:', kwt:'Game term', kfoot:'In-game description (poe2db, before 1.0).', kcust:'Short explanation written for this page, not in-game text.', newx:'New in 1.0: no data on poe2db yet.', cats:{base:'Item base type', item:'Item / crafting', quest:'Quest / area', ui:'Interface', mtx:'Shop / cosmetics', league:'League content', endgame:'Endgame', campaign:'Campaign', content:'Game content'}, nodesc:'No in-game description on poe2db.', pdb:'us'},
+  inPatch:'in the patch notes:', kwt:'Game term', kfoot:'In-game description (poe2db, before 1.0).', kcust:'Short explanation written for this page, not in-game text.', newx:'New in 1.0: no data on poe2db yet.', cats:{base:'Item base type', item:'Item / crafting', quest:'Quest / area', ui:'Interface', mtx:'Shop / cosmetics', league:'League content', endgame:'Endgame', campaign:'Campaign', content:'Game content'}, nodesc:'No in-game description on poe2db.', pdb:'us',
+  app:'From the author: <b>PoE2 Craft Planner</b>, a free app that finds the cheapest way to craft the item you want and trade upgrades for your build, checked in Path of Building. <span class="ghl">GitHub ↗</span>'},
  ru: {h1:'Path of Exile 2 1.0.0: список изменений', lead:'Все изменения полного релиза по разделам: камни умений, уникальные предметы, Восхождения и механики — со старыми и новыми значениями рядом.',
   src:'Текст: официальные <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">патчноуты Path of Exile 2 1.0.0</a> от Grinding Gear Games, включая обновление от 8 декабря. Перевод на русский неофициальный; игровые термины оставлены на английском — наведите, чтобы увидеть описание. Оценки (бафф, нерф…) и «было → стало» — наше прочтение изменений.',
   q:'Поиск по всем разделам: Spark, Headhunter, Oracle, Armour Break, отравление…', was:'Старые значения в тексте', all:'Все', changes:'изменений', of:'из', found:'найдено во всех разделах', none:'Ничего не найдено', reset:'Очистить поиск',
@@ -259,7 +265,8 @@ const L = {
   foot:'Текст патчноутов: <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener">pathofexile2.com</a> © Grinding Gear Games. Карточки предметов и камней, описания терминов: <a href="https://poe2db.tw/ru/" target="_blank" rel="noopener">poe2db.tw</a> (CC BY-NC-SA 3.0). Русский перевод и оценки неофициальные. Фанатская страница, не связана с Grinding Gear Games.',
   newU:'Новые уникальные предметы', newS:'Новые камни умений', newP:'Новые камни поддержки', ascNote:'У Дуэлянта и Тени по два новых класса Восхождения. Их пассивные умения ещё не опубликованы: GGG выложат данные дерева 1.0 незадолго до релиза 11 декабря, и тогда они появятся здесь.', gem:'Качество Gemling', results:'Результаты поиска',
   cch:'Изменения в 1.0.0', cnone:'Новинка 1.0: на poe2db данных пока нет.', cfoot:'Карточка: данные poe2db до 1.0, официальный русский текст игры. Значения, изменённые патчем, показаны как было → стало.', cfoot2:'Для этого названия на poe2db нет карточки.', qh:'Дополнительные эффекты от качества:',
-  inPatch:'в патчноутах:', kwt:'Игровой термин', kfoot:'Описание из игры (poe2db, до 1.0).', kcust:'Краткое пояснение для этой страницы, не текст игры.', newx:'Новинка 1.0: на poe2db данных пока нет.', cats:{base:'Базовый тип предмета', item:'Предмет / крафт', quest:'Квест / локация', ui:'Интерфейс', mtx:'Магазин / косметика', league:'Контент лиги', endgame:'Эндгейм', campaign:'Кампания', content:'Игровой контент'}, nodesc:'На poe2db нет игрового описания.', pdb:'ru'}
+  inPatch:'в патчноутах:', kwt:'Игровой термин', kfoot:'Описание из игры (poe2db, до 1.0).', kcust:'Краткое пояснение для этой страницы, не текст игры.', newx:'Новинка 1.0: на poe2db данных пока нет.', cats:{base:'Базовый тип предмета', item:'Предмет / крафт', quest:'Квест / локация', ui:'Интерфейс', mtx:'Магазин / косметика', league:'Контент лиги', endgame:'Эндгейм', campaign:'Кампания', content:'Игровой контент'}, nodesc:'На poe2db нет игрового описания.', pdb:'ru',
+  app:'От автора: <b>PoE2 Craft Planner</b>, бесплатное приложение. Находит самый дешёвый способ скрафтить нужный предмет и вещи с трейда под ваш билд с проверкой в Path of Building. <span class="ghl">GitHub ↗</span>'}
 };
 const KINDS = [['B','Buff','Бафф'],['N','Nerf','Нерф'],['M','Mixed','Смешанно'],['W','Rework','Переработка'],['A','New','Новое'],['R','Removed','Удалено'],['C','Changed','Изменено'],['F','Fix','Исправление'],['T','QoL / text','QoL / текст']];
 const SEC_RU = ['Обновление 1.0.0 — Path of Exile 2: полный релиз','Кампания из шести актов','Лига Conquerors of Wraeclast','Новые платформы и языки','Новый класс: Дуэлянт (Duelist)','Новый класс: Тень (Shadow)','Другие новые умения','Уникальные предметы','Изменения персонажа','Изменения Восхождений','Изменения дерева пассивных умений','Изменения умений','Изменения камней поддержки','Изменения предметов','Изменения эндгейма','Изменения лиг','Изменения монстров','Изменения квестов','Изменения интерфейса','Изменения микротранзакций','Общие изменения и улучшения','Исправления ошибок'];
@@ -443,7 +450,7 @@ function render() {
 }
 function applyLang() {
   document.documentElement.lang = lang;
-  $('#h1').textContent = T().h1; $('#lead').textContent = T().lead; $('#src').innerHTML = T().src; $('#foot').innerHTML = T().foot;
+  $('#h1').textContent = T().h1; $('#lead').textContent = T().lead; $('#src').innerHTML = T().src; $('#foot').innerHTML = T().foot; $('#app').innerHTML = T().app;
   $('#q').placeholder = T().q; $('#qlab').textContent = T().q; $('#wasl').textContent = T().was;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   if (D) {
