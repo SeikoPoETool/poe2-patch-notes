@@ -308,14 +308,14 @@ function parseRu(s) {
   return root;
 }
 const plain = ns => ns.map(n => typeof n === 'string' ? n : plain(n.c)).join('');
-const slugOf = t => D.slugs[t] || (D.types[t] ? t.replace(/ /g, '_') : '');
+const slugOf = t => D.slugs[t] || '';   // every hoverable name is resolved at build time; '' = no poe2db page
 const pdbUrl = slug => 'https://poe2db.tw/' + T().pdb + '/' + encodeURIComponent(slug);
 const term = (t, slug, inner, k) => slug
   ? '<a class="t' + (k ? ' k' : '') + '" href="' + pdbUrl(slug) + '" target="_blank" rel="noopener" data-t="' + esc(t) + '" data-s="' + esc(slug) + '"' + (k ? ' data-k="' + esc(k) + '"' : '') + '>' + inner + '</a>'
   : '<span class="t" tabindex="0" data-t="' + esc(t) + '">' + inner + '</span>';
 const R = ns => ns.map(n => {
   if (typeof n === 'string') return hl(n);
-  if ('k' in n) return term(plain(n.c), n.k, R(n.c), n.k);
+  if ('k' in n) return term(plain(n.c), KW.k[n.k] && KW.k[n.k][4] ? '' : n.k, R(n.c), n.k);
   if ('a' in n) return term(plain(n.c), n.a, R(n.c));
   if ('t' in n) return term(n.t, slugOf(n.t), R(n.c));
   if (n.n) return '<span class="nv">' + R(n.c) + '</span>';
